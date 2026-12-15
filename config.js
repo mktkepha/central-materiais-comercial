@@ -4,5 +4,6 @@
 window.CENTRAL_CONFIG = {
   url: "https://quazocajmmmaevdithxp.supabase.co",       // ex.: https://abcdefgh.supabase.co
   anonKey: "sb_publishable_xD18NdXBtutuke-30DLlpg_c8pgkfiC", // chave publishable (pode ficar na página)
-  bucket: "materiais"
+  bucket: "materiais",
+  maxMB: 50          // tamanho máximo por arquivo, em MB. Plano Free do Supabase: 50. Plano Pro: pode subir (ex.: 2048 = 2 GB)
 };
