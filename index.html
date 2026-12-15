@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Materiais do Comercial Kepha</title>
+<meta name="claude:search" content="Central de materiais do comercial da Kepha: biblioteca compartilhada dos entregáveis de venda, organizada por frente (Arcamon POP IA, Arcamon IA Smart Vision, Rumo Certo IA, Arcamon Zap e Institucional Kepha). Cada material tem nome, tipo (imagem, vídeo, PDF ou PPT), link do OneDrive e arquivo físico para enviar e baixar. Visual de página web com faixa azul-escura, filtros por frente e tipo e cartões com prévia, como um repositório de arquivos ou drive de vendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mesmo padrão do Painel de Gestão de Marketing: azul-escuro Kepha, azul de apoio, Poppins; uma cor por frente */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0a0f1a);--card:light-dark(#fff,#121a2a);--ink:light-dark(#0f1a2e,#eef2fa);--mut:light-dark(#5d6880,#97a3bb);--line:light-dark(#e3e8f0,#24304a);--navy:#0b1f3a;--brand:light-dark(#0b1f3a,#a9c4ff);--acc:light-dark(#1f5fd1,#6aa6ff);--red:#d0182f;
+--f0:#1f6fe0;--f1:#7b55d8;--f2:#d98a00;--f3:#14a066;--f4:light-dark(#0b1f3a,#8fb8ff);--sh:0 1px 2px rgba(11,31,58,.06),0 6px 20px rgba(11,31,58,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script src="config.js"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+ <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 12.6 3.3 3.3 0 0 0 7 19z"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-img" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></symbol>
+ <symbol id="i-vid" viewBox="0 0 24 24"><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3"/></symbol>
+ <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+ <symbol id="i-ppt" viewBox="0 0 24 24"><path d="M3 4h18M4 4v11h16V4M12 15v5M8 20h8M8 11l3-3 2 2 3-3"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.nav img{height:34px;width:auto}
+.nav .t{color:#c9d6ec;font-size:14px;font-weight:500}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.d{background:var(--red)}
+.inst{color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+@media(max-width:700px){.nav .t,.inst span{display:none}.nav img{height:26px}.nav .btn{padding:8px 14px}}
+.hero{background:var(--navy);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(70px,9vw,96px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(111,160,255,.22),transparent 65%)}
+.hg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}.hero h1 span{color:#8fb8ff}
+.hero p{color:#c4d2e8;max-width:56ch;margin:14px 0 0}
+.fb{display:grid;gap:9px}
+.fb .tt{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}.fb .tt b{font-size:44px;line-height:1}.fb .tt span{color:#c4d2e8;font-size:14px}
+.fb button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:none;border:0;color:#fff;text-align:left;padding:4px 0;cursor:pointer}
+.fb button span{font-size:14px;font-weight:500;color:#dfe8f7}.fb button b{font-size:14px}
+.fb button i{grid-column:1/-1;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;display:block}
+.fb button i u{display:block;height:100%;border-radius:9px;background:var(--fc);transition:width .6s}
+.fb button[aria-pressed=true] span{color:#fff;font-weight:700}
+@media(max-width:800px){.hg{grid-template-columns:1fr;gap:26px}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:-52px;position:relative;z-index:2}
+.kp{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--sh);display:flex;align-items:center;gap:14px;border:0;cursor:pointer;text-align:left}
+.kp svg.i{width:26px;height:26px;color:var(--acc)}
+.kp b{display:block;font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.1}.kp span{font-size:13px;color:var(--mut)}
+.kp[aria-pressed=true]{outline:2.5px solid var(--acc)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav class="nav"><div class="wrap"><img src="logo.png" alt="Kepha Venture Builder"><span class="t">Central de Materiais do Comercial</span><span class="sp"></span><button class="btn" id="add"><svg class="i"><use href="#i-plus"/></svg><span>Novo material</span></button></div></nav>
+<header class="hero"><div class="wrap hg">
+  <div><h1>Materiais do <span>comercial</span></h1>
+  <p>Todos os entregáveis de venda num lugar só. Encontre pela frente ou pelo tipo, abra no OneDrive, copie o link para o cliente ou baixe o arquivo.</p></div>
+  <div class="fb" id="fb"><div class="tt"><b id="tot">—</b><span>materiais cadastrados</span></div></div>
+</div></header>
+<div class="wrap"><div class="kpis" id="kpi"></div></div>
+
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 520px}
+.chips button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:500}
+.chips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--fc,var(--mut))}
+.chips button[data-f=""]::before{display:none}
+.chips button[aria-pressed=true]{border-color:var(--fc,var(--acc));background:color-mix(in srgb,var(--fc,var(--acc)) 12%,var(--card));font-weight:600}
+.chips small{color:var(--mut);font-weight:500}
+.sr{position:relative;flex:0 1 300px}.sr svg{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--mut)}
+.sr input,.tool select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:8px 14px;font-size:16px;width:100%}
+.sr input{padding-left:40px}.tool select{width:auto}
+.grp{margin:26px 0 8px;display:flex;align-items:center;gap:12px}
+.grp h2{font-size:20px}.grp::before{content:"";width:14px;height:14px;border-radius:5px;background:var(--fc)}
+.grp span{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mc{background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.th{position:relative;aspect-ratio:16/9;background:color-mix(in srgb,var(--fc) 14%,var(--card));display:grid;place-items:center;color:var(--fc);text-decoration:none;overflow:hidden}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th .big{display:grid;justify-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.02em}
+.th .big svg{width:44px;height:44px;stroke-width:1.6}
+.th .play{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff}
+.th .play svg{fill:#fff;stroke:none}
+.tp{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(11,31,58,.82);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.tp svg{width:14px;height:14px}
+.bd{padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fr{font-size:12px;font-weight:600;color:var(--fc)}
+.bd h3{font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--mut);margin:0;overflow-wrap:anywhere}
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+.ab{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:none;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.ab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ab.off{color:var(--mut);cursor:default;border-style:dashed;font-weight:500}
+.tl{display:flex;gap:4px;align-items:center;border-top:1px solid var(--line);padding:6px 10px}
+.tl .sp{flex:1}
+.ib{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--mut)}
+.ib:hover{background:var(--bg);color:var(--ink)}.ib.del:hover{color:var(--red)}
+.ib[data-arm="1"]{background:var(--red);color:#fff}
+.ib input{position:absolute;width:1px;height:1px;opacity:0}
+.tl small{font-size:12px;color:var(--mut)}
+.empty{padding:40px 20px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px;border:1.5px dashed var(--line)}
+.noup .upb{display:none}
+footer{padding:40px 0 60px;color:var(--mut);font-size:13px}
+</style>
+<main class="wrap">
+  <div class="tool"><div class="chips" id="chips"></div>
+  <select id="fTp" aria-label="Tipo"><option value="">Todos os tipos</option><option>Imagem</option><option>Vídeo</option><option>PDF</option><option>PPT</option></select>
+  <div class="sr"><svg class="i"><use href="#i-search"/></svg><input id="fQ" type="search" placeholder="Buscar material…" aria-label="Buscar"></div></div>
+  <div id="list"><div class="empty" id="msg">Carregando os materiais…</div></div>
+</main>
+<footer class="wrap">Kepha Venture Builder · Central de Materiais do Comercial</footer>
+
+<style>
+dialog{border:0;border-radius:18px;padding:26px;width:min(560px,94vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(11,31,58,.55)}
+dialog h3{font-size:22px;margin-bottom:6px}
+.fm{display:grid;gap:12px}.fm label,.fm .lb{font-size:13px;color:var(--mut);display:grid;gap:4px;font-weight:500}
+.fm input,.fm select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px;color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg label{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--acc)}
+.seg label:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer;color:var(--mut);font-size:14px;text-align:center}
+.drop.drag{border-color:var(--acc);color:var(--acc)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.cur{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+.cur span{flex:1;overflow-wrap:anywhere}.cur button{border:0;background:none;cursor:pointer;color:var(--mut);width:36px;height:36px;display:grid;place-items:center;border-radius:8px}
+.cur button[data-arm="1"]{background:var(--red);color:#fff}
+.hint{font-size:12px;color:var(--mut);margin:0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.act .sp{flex:1}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+#toast.on{opacity:1}
+</style>
+<dialog id="dlg"><form class="fm" id="fm">
+  <h3 id="dlgT">Novo material</h3>
+  <label>Frente<select name="frente" id="selF" required></select></label>
+  <label>Nome do artefato<input name="nome" required placeholder="Ex.: One-page de apresentação 2027"></label>
+  <div class="lb">Tipo<div class="seg" id="seg"></div></div>
+  <label>Link do OneDrive<input type="url" name="link" placeholder="https://…sharepoint.com/…"></label>
+  <div class="lb">Arquivo físico
+    <div class="cur" id="cur" hidden><svg class="i"><use href="#i-pdf"/></svg><span id="curN"></span><button type="button" id="curX" aria-label="Remover arquivo"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <label class="drop upb" id="drop"><svg class="i"><use href="#i-up"/></svg><span id="dropL">Escolha ou arraste o arquivo aqui</span><input type="file" name="arq"></label>
+    <p class="hint">Até 50 MB por arquivo. Arquivos maiores ficam só no link do OneDrive.</p>
+  </div>
+  <div class="act"><button class="btn d" type="button" id="del">Excluir</button><span class="sp"></span><button class="btn g" type="button" id="cancel">Cancelar</button><button class="btn" type="submit">Salvar</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const FR=['Arcamon POP IA','Arcamon IA Smart Vision','Rumo Certo IA','Arcamon Zap','Institucional Kepha'];
+const fc=f=>{const i=FR.indexOf(f);return 'var(--f'+(i<0?4:i)+')'};
+const TP=[['Imagem','img','Imagens'],['Vídeo','vid','Vídeos'],['PDF','pdf','PDFs'],['PPT','ppt','Apresentações (PPT)']];
+const ACC={'Imagem':'image/*','Vídeo':'video/*','PDF':'.pdf,application/pdf','PPT':'.ppt,.pptx,.pps,.ppsx,.pot,.potx,.key,.odp'};
+const tIco=t=>(TP.find(x=>x[0]===t)||TP[2])[1];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=(id,c='i')=>`<svg class="${c}"><use href="#i-${id}"/></svg>`;
+const okUrl=u=>/^https:\/\/\S+$/i.test(u||'');
+const tam=n=>!n?'':n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const fmtD=s=>{if(!s)return '';const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('pt-BR')};
+const SK='kepha-central-materiais-v1';let S0={};try{S0=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+const CFG=window.CENTRAL_CONFIG||{},TB='materiais',BK=CFG.bucket||'materiais',MAXB=50*1024*1024;
+let sb=null,rows=[],loaded=false,fF=S0.f||'',fT=S0.t||'',editId=null,delArm=false,keepFile=null;
+function persist(){try{localStorage.setItem(SK,JSON.stringify({f:fF,t:fT}))}catch(e){}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3800)}
+
+/* arquivos no Supabase Storage */
+function guessTipo(f){const n=(f.name||'').toLowerCase(),t=f.type||'';
+  if(t.startsWith('image/'))return 'Imagem';if(t.startsWith('video/'))return 'Vídeo';if(t==='application/pdf'||n.endsWith('.pdf'))return 'PDF';
+  if(/\.(pptx?|ppsx?|potx?|key|odp)$/.test(n)||t.includes('presentation')||t.includes('powerpoint'))return 'PPT';return null}
+const fits=(f,t)=>!t||guessTipo(f)===t;
+function kindOf(f){const t=(f&&f.tipo)||'';return t.startsWith('image/')?'img':t.startsWith('video/')?'vid':'doc'}
+const pubUrl=f=>sb.storage.from(BK).getPublicUrl(f.path).data.publicUrl;
+const dlUrl=f=>sb.storage.from(BK).getPublicUrl(f.path,{download:f.nome||true}).data.publicUrl;
+const safeName=n=>n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w.\-]+/g,'_').slice(-120)||'arquivo';
+async function upOne(f){
+  if(f.size>MAXB){toast(f.name+' passa de 50 MB. Salve no OneDrive e cole o link.');return null}
+  toast('Enviando '+f.name+'…');
+  const path=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36))+'/'+safeName(f.name);
+  const {error}=await sb.storage.from(BK).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
+  if(error){toast('Falha ao enviar '+f.name+': '+error.message);return null}
+  return {path,nome:f.name,tipo:f.type||'',tam:f.size}}
+const dropOld=f=>{if(f&&f.path)sb.storage.from(BK).remove([f.path]).catch(()=>{})};
+
+/* topo */
+function renderTop(){
+  $('#tot').textContent=loaded?rows.length:'—';
+  const mx=Math.max(1,...FR.map(f=>rows.filter(r=>r.frente===f).length));
+  $('#fb').querySelectorAll('button').forEach(b=>b.remove());
+  $('#fb').insertAdjacentHTML('beforeend',FR.map((f,i)=>{const n=rows.filter(r=>r.frente===f).length;
+    return `<button data-f="${esc(f)}" aria-pressed="${fF===f}" style="--fc:${i===4?'#8fb8ff':'var(--f'+i+')'}"><span>${esc(f)}</span><b>${n}</b><i><u style="width:${n/mx*100}%"></u></i></button>`}).join(''));
+  $('#kpi').innerHTML=TP.map(([t,ic,l])=>`<button class="kp" data-t="${t}" aria-pressed="${fT===t}">${ico(ic)}<div><b>${loaded?rows.filter(r=>r.tipo===t).length:'—'}</b><span>${l}</span></div></button>`).join('');
+  $('#chips').innerHTML=`<button data-f="" aria-pressed="${!fF}">Todas as frentes <small>${rows.length}</small></button>`+FR.map(f=>`<button data-f="${esc(f)}" aria-pressed="${fF===f}" style="--fc:${fc(f)}">${esc(f)} <small>${rows.filter(r=>r.frente===f).length}</small></button>`).join('');
+  $('#fTp').value=fT}
+function filtered(){const q=$('#fQ').value.trim().toLowerCase();
+  return rows.filter(r=>(!fF||r.frente===fF)&&(!fT||r.tipo===fT)&&(!q||[r.nome,r.frente,r.tipo,r.arquivo&&r.arquivo.nome].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR'))}
+function thumb(r){const f=r.arquivo,k=kindOf(f),ic=tIco(r.tipo),u=f?esc(pubUrl(f)):'';
+  const tag=`<span class="tp">${ico(ic)}${esc(r.tipo||'—')}</span>`;
+  if(f&&k==='img')return `<a class="th" href="${u}" target="_blank" rel="noopener" title="Abrir imagem"><img src="${u}" loading="lazy" alt="${esc(r.nome)}">${tag}</a>`;
+  if(f&&k==='vid')return `<a class="th" href="${u}" target="_blank" rel="noopener" title="Assistir"><video src="${u}#t=0.5" muted preload="metadata" playsinline></video><span class="play">${ico('play')}</span>${tag}</a>`;
+  const big=`<span class="big">${ico(ic)}${esc(r.tipo||'Material')}</span>`;
+  if(f)return `<a class="th" href="${u}" target="_blank" rel="noopener" title="Abrir arquivo">${big}${tag}</a>`;
+  return `<div class="th">${big}${tag}</div>`}
+function card(r){const f=r.arquivo;
+  return `<article class="mc" data-id="${esc(r.id)}" style="--fc:${fc(r.frente)}">${thumb(r)}
+  <div class="bd"><span class="fr">${esc(r.frente||'Sem frente')}</span><h3>${esc(r.nome||'Sem nome')}</h3>
+  <p class="meta">${f?esc(f.nome)+(f.tam?' · '+tam(f.tam):''):'Sem arquivo físico'}</p>
+  <div class="ac">${okUrl(r.link)?`<a class="ab on" href="${esc(r.link)}" target="_blank" rel="noopener">${ico('cloud')}OneDrive</a>`:`<span class="ab off">${ico('cloud')}Sem link</span>`}${f?`<a class="ab" href="${esc(dlUrl(f))}">${ico('dl')}Baixar</a>`:`<span class="ab off">${ico('dl')}Sem arquivo</span>`}</div></div>
+  <div class="tl">${okUrl(r.link)?`<button class="ib" data-act="copy" title="Copiar link do OneDrive" aria-label="Copiar link de ${esc(r.nome)}">${ico('copy')}</button>`:''}
+  <label class="ib" title="${f?'Trocar arquivo':'Enviar arquivo'}" style="position:relative">${ico('up')}<input type="file" data-act="up" accept="${ACC[r.tipo]||''}" aria-label="Enviar arquivo de ${esc(r.nome)}"></label>
+  <button class="ib" data-act="edit" title="Editar" aria-label="Editar ${esc(r.nome)}">${ico('edit')}</button><button class="ib del" data-act="del" title="Excluir" aria-label="Excluir ${esc(r.nome)}">${ico('trash')}</button>
+  <span class="sp"></span><small>${esc(fmtD(r.atualizado_em))}</small></div></article>`}
+function render(){renderTop();persist();if(!loaded)return;
+  const rs=filtered();
+  if(!rows.length){$('#list').innerHTML='<div class="empty">Nenhum material cadastrado ainda. Use “Novo material” para incluir o primeiro.</div>';return}
+  if(!rs.length){$('#list').innerHTML='<div class="empty">Nenhum material com esses filtros.</div>';return}
+  const groups=fF?[fF]:[...FR,...new Set(rs.map(r=>r.frente).filter(f=>!FR.includes(f)))];
+  $('#list').innerHTML=groups.map(g=>{const gs=rs.filter(r=>r.frente===g);if(!gs.length)return '';
+    return `<div class="grp" style="--fc:${fc(g)}"><h2>${esc(g)}</h2><span>${gs.length} ${gs.length===1?'material':'materiais'}</span></div><div class="grid">${gs.map(card).join('')}</div>`}).join('')}
+
+$('#fb').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fF=fF===b.dataset.f?'':b.dataset.f;render()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fF=b.dataset.f;render()});
+$('#kpi').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;fT=fT===b.dataset.t?'':b.dataset.t;render()});
+$('#fTp').addEventListener('change',e=>{fT=e.target.value;render()});
+$('#fQ').addEventListener('input',render);
+
+/* banco */
+async function load(){const {data,error}=await sb.from(TB).select('*').order('nome');
+  if(error){$('#list').innerHTML='<div class="empty">Não foi possível ler os materiais: '+esc(error.message)+'</div>';return}
+  rows=data||[];loaded=true;render()}
+async function save(id,patch){patch.atualizado_em=new Date().toISOString();
+  const {error}=await sb.from(TB).update(patch).eq('id',id);if(error){toast('Não foi possível salvar: '+error.message);return false}
+  await load();return true}
+async function remove(r){const {error}=await sb.from(TB).delete().eq('id',r.id);if(error){toast('Não foi possível excluir: '+error.message);return}
+  dropOld(r.arquivo);toast('Material excluído.');load()}
+
+const L=$('#list');
+L.addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.closest('.mc').dataset.id,r=rows.find(x=>String(x.id)===id);if(!r)return;
+  const a=b.dataset.act;
+  if(a==='copy'){try{await navigator.clipboard.writeText(r.link);toast('Link do OneDrive copiado.')}catch(x){toast('Não foi possível copiar. Abra o link e copie pelo navegador.')}return}
+  if(a==='edit'){openDlg(r.id);return}
+  if(a==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';toast('Clique de novo no botão vermelho para excluir o material.');setTimeout(()=>{if(b.isConnected)b.dataset.arm=''},4000);return}
+    remove(r)}});
+L.addEventListener('change',async e=>{const t=e.target;if(t.dataset.act!=='up')return;const id=t.closest('.mc').dataset.id,r=rows.find(x=>String(x.id)===id),f=t.files[0];t.value='';if(!f||!r)return;
+  if(r.tipo&&!fits(f,r.tipo)){toast(f.name+' não é '+r.tipo+'. Este material aceita só '+r.tipo+'.');return}
+  const up=await upOne(f);if(!up)return;const old=r.arquivo;if(await save(r.id,{arquivo:up})){dropOld(old);toast('Arquivo '+(old?'trocado':'anexado')+'.')}});
+
+/* cadastro */
+const dlg=$('#dlg'),fm=$('#fm');
+$('#selF').innerHTML='<option value="" disabled>Escolha a frente</option>'+FR.map(f=>`<option>${esc(f)}</option>`).join('');
+$('#seg').innerHTML=TP.map(([t,ic])=>`<label><input type="radio" name="tipo" value="${t}" required>${ico(ic)}${t}</label>`).join('');
+let tipoTouched=false;
+function drawCur(){const has=!!keepFile;$('#cur').hidden=!has;if(has){$('#curN').textContent=keepFile.nome+(keepFile.tam?' · '+tam(keepFile.tam):'');$('#curX').dataset.arm=''}
+  const n=fm.elements.arq.files[0];$('#dropL').textContent=n?n.name+' (envia ao salvar)':has?'Trocar por outro arquivo':'Escolha ou arraste o arquivo aqui'}
+function setAccept(){const t=fm.elements.tipo.value;fm.elements.arq.accept=ACC[t]||'';const f=fm.elements.arq.files[0];if(f&&!fits(f,t)){fm.elements.arq.value='';toast('O arquivo escolhido não é '+t+'. Escolha outro.');drawCur()}}
+$('#seg').addEventListener('change',()=>{tipoTouched=true;setAccept()});
+function pickFile(f){if(!f)return;const t0=fm.elements.tipo.value;
+  if(t0&&!fits(f,t0)){fm.elements.arq.value='';toast(f.name+' não é '+t0+'. Escolha um arquivo do tipo '+t0+' ou mude o tipo.');drawCur();return}
+  const g=guessTipo(f);if(g&&!tipoTouched){fm.elements.tipo.value=g;fm.elements.arq.accept=ACC[g]}
+  if(!fm.elements.nome.value.trim())fm.elements.nome.value=f.name.replace(/\.[^.]+$/,'');drawCur()}
+fm.elements.arq.addEventListener('change',e=>pickFile(e.target.files[0]));
+const D=$('#drop');['dragover','dragleave','drop'].forEach(ev=>D.addEventListener(ev,e=>{e.preventDefault();D.classList.toggle('drag',ev==='dragover');
+  if(ev==='drop'&&e.dataTransfer.files[0]){const t0=fm.elements.tipo.value,f0=e.dataTransfer.files[0];if(t0&&!fits(f0,t0)){toast(f0.name+' não é '+t0+'.');return}
+    const dt=new DataTransfer();dt.items.add(f0);fm.elements.arq.files=dt.files;pickFile(f0)}}));
+$('#curX').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm!=='1'){b.dataset.arm='1';toast('Clique de novo para tirar o arquivo deste material.');return}keepFile=null;drawCur()};
+function openDlg(id){if(!sb){toast('Configure o Supabase no arquivo config.js.');return}
+  editId=id;delArm=false;tipoTouched=!!id;$('#del').textContent='Excluir';$('#del').style.display=id?'':'none';
+  const r=rows.find(x=>x.id===id)||{frente:fF||''};
+  $('#dlgT').textContent=id?'Editar material':'Novo material';
+  fm.reset();fm.elements.frente.value=r.frente||'';fm.elements.nome.value=r.nome||'';fm.elements.link.value=r.link||'';
+  fm.querySelectorAll('[name=tipo]').forEach(x=>x.checked=x.value===(r.tipo||fT));
+  fm.elements.arq.accept=ACC[fm.elements.tipo.value]||'';
+  keepFile=r.arquivo||null;drawCur();dlg.showModal();(id?fm.elements.nome:fm.elements.frente).focus()}
+$('#add').onclick=()=>openDlg(null);
+$('#cancel').onclick=()=>dlg.close();
+$('#del').onclick=()=>{if(!delArm){delArm=true;$('#del').textContent='Confirmar exclusão';return}const r=rows.find(x=>x.id===editId);dlg.close();if(r)remove(r)};
+fm.addEventListener('submit',async e=>{e.preventDefault();
+  const d={frente:fm.elements.frente.value,nome:fm.elements.nome.value.trim(),tipo:fm.elements.tipo.value,link:fm.elements.link.value.trim()||null};
+  if(!d.frente||!d.nome||!d.tipo)return;
+  if(d.link&&!okUrl(d.link)){toast('Use um link completo começando com https://');return}
+  const nf=fm.elements.arq.files[0],id=editId,old=id?(rows.find(x=>x.id===id)||{}).arquivo||null:null;dlg.close();
+  let arq=keepFile;if(nf){const up=await upOne(nf);if(up)arq=up}
+  d.arquivo=arq||null;
+  let ok;
+  if(id)ok=await save(id,d);
+  else{const {error}=await sb.from(TB).insert(d);ok=!error;if(error){toast('Não foi possível cadastrar: '+error.message);if(arq&&arq!==keepFile)dropOld(arq)}else load()}
+  if(ok){if(old&&(!arq||arq.path!==old.path))dropOld(old);toast('Material salvo.')}});
+
+render();
+if(!window.supabase||!CFG.url||!CFG.anonKey||/COLE_AQUI/.test(CFG.url+CFG.anonKey)){
+  $('#list').innerHTML='<div class="empty">Falta configurar o Supabase: preencha a URL e a chave anon no arquivo config.js do repositório.</div>'}
+else{
+  sb=window.supabase.createClient(CFG.url.trim().replace(/\/(rest|storage|auth)\/v1.*$/,'').replace(/\/+$/,''),CFG.anonKey.trim());
+  const tm=setTimeout(()=>{if(!loaded&&$('#msg'))$('#msg').textContent='O Supabase está demorando a responder. Recarregue a página.'},10000);
+  load().finally(()=>clearTimeout(tm));
+  sb.channel('materiais').on('postgres_changes',{event:'*',schema:'public',table:TB},()=>load()).subscribe();
+}
+}
+</script>
+</body></html>
