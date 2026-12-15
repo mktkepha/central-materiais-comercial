@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Central de Materiais do Comercial Kepha</title>
-<meta name="claude:search" content="Central de materiais do comercial da Kepha: biblioteca compartilhada dos entregáveis de venda, organizada por frente (Arcamon POP IA, Arcamon IA Smart Vision, Rumo Certo IA, Arcamon Zap e Institucional Kepha). Cada material tem nome, tipo (imagem, vídeo, PDF ou PPT), link do OneDrive e arquivo físico para enviar e baixar. Visual de página web com faixa azul-escura, filtros por frente e tipo e cartões com prévia, como um repositório de arquivos ou drive de vendas.">
+<meta name="claude:search" content="Central de materiais do comercial da Kepha: biblioteca compartilhada dos entregáveis de venda, organizada por frente (Arcamon POP IA, Arcamon IA Smart Vision, Rumo Certo IA, Arcamon Zap e Institucional Kepha). Cada material tem nome, tipo (imagem, vídeo, PDF ou PPT), link do OneDrive e arquivo físico para enviar e baixar. Visual de página web com faixa azul-escura, filtros por frente e tipo e lista de uma linha por material, como um repositório de arquivos ou drive de vendas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
@@ -114,6 +117,40 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ib[data-arm="1"]{background:var(--red);color:#fff}
 .ib input{position:absolute;width:1px;height:1px;opacity:0}
 .tl small{font-size:12px;color:var(--mut)}
+.hdr,.row{display:grid;grid-template-columns:minmax(0,1.4fr) 104px minmax(0,1.1fr) 150px 116px 124px;gap:14px;align-items:center;padding:0 16px 0 20px}
+.hdr{font-size:12px;color:var(--mut);font-weight:600;padding-bottom:8px}
+.it{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:8px;position:relative;overflow:hidden}
+.it::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--fc)}
+.row{min-height:64px;padding-top:10px;padding-bottom:10px}
+.c-n{display:flex;gap:12px;align-items:center}
+.tn{width:42px;height:42px;flex:none;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 14%,var(--card));color:var(--fc);position:relative;text-decoration:none}
+.tn img,.tn video{width:100%;height:100%;object-fit:cover;display:block}.tn svg{width:20px;height:20px}
+.tn .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3);color:#fff}.tn .pl svg{width:15px;height:15px;fill:#fff;stroke:none}
+.c-n h3{font-size:15px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.c-n small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.tpp{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:34px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:var(--tc)}.tpp svg{width:15px;height:15px}
+.c-a{display:flex;align-items:center;gap:6px}
+.fch{flex:1;display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--ink);text-decoration:none;font-size:13px}
+.fch:hover{background:color-mix(in srgb,var(--acc) 18%,var(--card))}
+.fch span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fch em{font-style:normal;color:var(--mut);font-size:12px;white-space:nowrap}
+.fch svg{width:16px;height:16px;color:var(--acc)}
+.nof{flex:1;font-size:13px;color:var(--mut)}
+.upb{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--mut);cursor:pointer;position:relative}
+.upb:hover{border-color:var(--acc);color:var(--acc)}.upb input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.upb svg{width:17px;height:17px}
+.c-l{display:flex;align-items:center;gap:4px}
+.lkb{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;background:none}
+.lkb.on{background:var(--acc);color:#fff}.lkb.off{color:var(--mut);border:1.5px dashed var(--line)}.lkb.off:hover{color:var(--acc);border-color:var(--acc)}
+.lkb svg{width:15px;height:15px}
+.cp{width:34px;height:34px;border:0;background:none;border-radius:9px;display:grid;place-items:center;color:var(--mut);cursor:pointer}.cp:hover{color:var(--acc);background:var(--bg)}.cp svg{width:16px;height:16px}
+.pz{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;font-weight:500}.pz svg{color:var(--mut);width:16px;height:16px}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.acts .ib{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--card)}
+.acts .ib svg{width:17px;height:17px}.acts .ib:hover{color:var(--acc);border-color:var(--acc)}
+.acts .ib.del:hover{color:var(--red);border-color:var(--red)}.acts .ib.del[data-arm="1"]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:1000px){.hdr{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n x" "t d" "a a" "l l";row-gap:10px;padding-top:12px;padding-bottom:12px}
+ .c-n{grid-area:n}.c-t{grid-area:t;max-width:140px}.c-a{grid-area:a}.c-l{grid-area:l}.c-d{grid-area:d;justify-self:end}.c-x{grid-area:x;align-self:start}
+ .c-l .lkb{flex:1;justify-content:center}}
 .empty{padding:40px 20px;text-align:center;color:var(--mut);background:var(--card);border-radius:16px;border:1.5px dashed var(--line)}
 .noup .upb{display:none}
 footer{padding:40px 0 60px;color:var(--mut);font-size:13px}
@@ -214,29 +251,29 @@ function renderTop(){
 function filtered(){const q=$('#fQ').value.trim().toLowerCase();
   return rows.filter(r=>(!fF||r.frente===fF)&&(!fT||r.tipo===fT)&&(!q||[r.nome,r.frente,r.tipo,r.arquivo&&r.arquivo.nome].join(' ').toLowerCase().includes(q)))
     .sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR'))}
+const TPC={'Imagem':'#1f6fe0','Vídeo':'#7b55d8','PDF':'#d0182f','PPT':'#d98a00'};
 function thumb(r){const f=r.arquivo,k=kindOf(f),ic=tIco(r.tipo),u=f?esc(pubUrl(f)):'';
-  const tag=`<span class="tp">${ico(ic)}${esc(r.tipo||'—')}</span>`;
-  if(f&&k==='img')return `<a class="th" href="${u}" target="_blank" rel="noopener" title="Abrir imagem"><img src="${u}" loading="lazy" alt="${esc(r.nome)}">${tag}</a>`;
-  if(f&&k==='vid')return `<a class="th" href="${u}" target="_blank" rel="noopener" title="Assistir"><video src="${u}#t=0.5" muted preload="metadata" playsinline></video><span class="play">${ico('play')}</span>${tag}</a>`;
-  const big=`<span class="big">${ico(ic)}${esc(r.tipo||'Material')}</span>`;
-  if(f)return `<a class="th" href="${u}" target="_blank" rel="noopener" title="Abrir arquivo">${big}${tag}</a>`;
-  return `<div class="th">${big}${tag}</div>`}
-function card(r){const f=r.arquivo;
-  return `<article class="mc" data-id="${esc(r.id)}" style="--fc:${fc(r.frente)}">${thumb(r)}
-  <div class="bd"><span class="fr">${esc(r.frente||'Sem frente')}</span><h3>${esc(r.nome||'Sem nome')}</h3>
-  <p class="meta">${f?esc(f.nome)+(f.tam?' · '+tam(f.tam):''):'Sem arquivo físico'}</p>
-  <div class="ac">${okUrl(r.link)?`<a class="ab on" href="${esc(r.link)}" target="_blank" rel="noopener">${ico('cloud')}OneDrive</a>`:`<span class="ab off">${ico('cloud')}Sem link</span>`}${f?`<a class="ab" href="${esc(dlUrl(f))}">${ico('dl')}Baixar</a>`:`<span class="ab off">${ico('dl')}Sem arquivo</span>`}</div></div>
-  <div class="tl">${okUrl(r.link)?`<button class="ib" data-act="copy" title="Copiar link do OneDrive" aria-label="Copiar link de ${esc(r.nome)}">${ico('copy')}</button>`:''}
-  <label class="ib" title="${f?'Trocar arquivo':'Enviar arquivo'}" style="position:relative">${ico('up')}<input type="file" data-act="up" accept="${ACC[r.tipo]||''}" aria-label="Enviar arquivo de ${esc(r.nome)}"></label>
-  <button class="ib" data-act="edit" title="Editar" aria-label="Editar ${esc(r.nome)}">${ico('edit')}</button><button class="ib del" data-act="del" title="Excluir" aria-label="Excluir ${esc(r.nome)}">${ico('trash')}</button>
-  <span class="sp"></span><small>${esc(fmtD(r.atualizado_em))}</small></div></article>`}
+  if(f&&k==='img')return `<a class="tn" href="${u}" target="_blank" rel="noopener" title="Abrir imagem"><img src="${u}" loading="lazy" alt=""></a>`;
+  if(f&&k==='vid')return `<a class="tn" href="${u}" target="_blank" rel="noopener" title="Assistir"><video src="${u}#t=0.5" muted preload="metadata" playsinline></video><span class="pl">${ico('play')}</span></a>`;
+  if(f)return `<a class="tn" href="${u}" target="_blank" rel="noopener" title="Abrir arquivo">${ico(ic)}</a>`;
+  return `<span class="tn">${ico(ic)}</span>`}
+function card(r){const f=r.arquivo,ic=tIco(r.tipo);
+  return `<article class="mc it" data-id="${esc(r.id)}" style="--fc:${fc(r.frente)}"><div class="row">
+  <div class="c-n">${thumb(r)}<div><h3 title="${esc(r.nome)}">${esc(r.nome||'Sem nome')}</h3><small>${esc(r.frente||'Sem frente')}</small></div></div>
+  <div class="c-t"><span class="tpp" style="--tc:${TPC[r.tipo]||'#6b7486'}">${ico(ic)}${esc(r.tipo||'—')}</span></div>
+  <div class="c-a">${f?`<a class="fch" href="${esc(dlUrl(f))}" title="Baixar ${esc(f.nome)}">${ico('dl')}<span>${esc(f.nome)}</span>${f.tam?`<em>${tam(f.tam)}</em>`:''}</a>`:'<span class="nof">Sem arquivo</span>'}<label class="upb" title="${f?'Trocar arquivo':'Anexar arquivo'}">${ico('up')}<input type="file" data-act="up" accept="${ACC[r.tipo]||''}" aria-label="Anexar arquivo em ${esc(r.nome)}"></label></div>
+  <div class="c-l">${okUrl(r.link)?`<a class="lkb on" href="${esc(r.link)}" target="_blank" rel="noopener">${ico('ext')}OneDrive</a><button class="cp" data-act="copy" title="Copiar link do OneDrive" aria-label="Copiar link de ${esc(r.nome)}">${ico('copy')}</button>`:`<button class="lkb off" data-act="edit">${ico('link')}Add link</button>`}</div>
+  <div class="c-d pz" title="Atualizado em">${ico('cal')}${esc(fmtD(r.atualizado_em)||'—')}</div>
+  <div class="c-x acts"><button class="ib" data-act="edit" title="Editar" aria-label="Editar ${esc(r.nome)}">${ico('edit')}</button><button class="ib del" data-act="del" title="Excluir" aria-label="Excluir ${esc(r.nome)}">${ico('trash')}</button></div>
+  </div></article>`}
+const HDR='<div class="hdr"><span>Material</span><span>Tipo</span><span>Arquivo</span><span>Link do OneDrive</span><span>Atualizado</span><span></span></div>';
 function render(){renderTop();persist();if(!loaded)return;
   const rs=filtered();
   if(!rows.length){$('#list').innerHTML='<div class="empty">Nenhum material cadastrado ainda. Use “Novo material” para incluir o primeiro.</div>';return}
   if(!rs.length){$('#list').innerHTML='<div class="empty">Nenhum material com esses filtros.</div>';return}
   const groups=fF?[fF]:[...FR,...new Set(rs.map(r=>r.frente).filter(f=>!FR.includes(f)))];
   $('#list').innerHTML=groups.map(g=>{const gs=rs.filter(r=>r.frente===g);if(!gs.length)return '';
-    return `<div class="grp" style="--fc:${fc(g)}"><h2>${esc(g)}</h2><span>${gs.length} ${gs.length===1?'material':'materiais'}</span></div><div class="grid">${gs.map(card).join('')}</div>`}).join('')}
+    return `<div class="grp" style="--fc:${fc(g)}"><h2>${esc(g)}</h2><span>${gs.length} ${gs.length===1?'material':'materiais'}</span></div>${HDR}${gs.map(card).join('')}`}).join('')}
 
 $('#fb').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fF=fF===b.dataset.f?'':b.dataset.f;render()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;fF=b.dataset.f;render()});
